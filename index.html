@@ -3,511 +3,1141 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Déclarations 2026–2027 — Elioz</title>
+  <title>2026 — 2027 | Déclarations par Elioz</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Polices de luxe Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
+    /* Variables et polices */
     :root {
-      --bg: #f6f3ee;
-      --ink: #1b1817;
-      --muted: #5c5450;
-      --card: rgba(255, 255, 255, 0.84);
-      --border: rgba(27, 24, 23, 0.14);
-      --accent: #1b1817;
-      --btn-text: #f6f3ee;
+      --font-serif-luxury: 'Cormorant Garamond', Georgia, serif;
+      --font-accent: 'Playfair Display', Georgia, serif;
+      --font-sans-clean: 'DM Sans', system-ui, sans-serif;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
       min-height: 100%;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      transition: background 0.8s ease, color 0.6s ease;
+      font-family: var(--font-sans-clean);
       overflow-x: hidden;
+      background-color: #F8F5F0;
+      color: #1F1B16;
     }
 
-    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
-
-    /* Ambiances */
-    body[data-mode="ami"] {
-      --bg: linear-gradient(160deg, #dceeff 0%, #eef7ff 55%, #cfe7ff 100%);
-      --ink: #0f2942; --muted: #355878; --card: rgba(255,255,255,0.8);
-      --border: rgba(15,41,66,0.16); --accent: #195387; --btn-text: #f4faff;
-    }
-    body[data-mode="bestie"] {
-      --bg: linear-gradient(160deg, #ffdbe6 0%, #ffeef2 48%, #ffd2c2 100%);
-      --ink: #3d1624; --muted: #75394d; --card: rgba(255,255,255,0.82);
-      --border: rgba(61,22,36,0.16); --accent: #9c385c; --btn-text: #fff7f9;
-    }
-    body[data-mode="ex"] {
-      --bg: linear-gradient(160deg, #e5e8c8 0%, #f3f5e4 55%, #d6dcad 100%);
-      --ink: #252b13; --muted: #525c32; --card: rgba(255,255,255,0.82);
-      --border: rgba(37,43,19,0.16); --accent: #4c5924; --btn-text: #f7f9ee;
-    }
-    body[data-mode="amoureux"] {
-      --bg: radial-gradient(circle at top, #4b0d1e 0%, #1c050c 58%, #070707 100%);
-      --ink: #f9ecee; --muted: #dfb7c0; --card: rgba(20, 6, 11, 0.84);
-      --border: rgba(249, 236, 238, 0.22); --accent: #b83254; --btn-text: #fff5f7;
+    .font-luxury {
+      font-family: var(--font-serif-luxury);
     }
 
-    /* Stickers flottants */
-    .stickers-layer {
-      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1;
-    }.sticker {
-      position: absolute; font-size: 1.5rem; opacity: 0.28;
-      animation: floatSticker 9s ease-in-out infinite;
-    }
-    .sticker.noir {
-      color: #050505;
-      text-shadow: 0 0 8px rgba(255,255,255,0.24);
-      font-size: 1rem;
-      opacity: 0.74;
-    }
-    @keyframes floatSticker {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-18px) rotate(8deg); }
+    .font-accent {      font-family: var(--font-accent);
     }
 
-    /* Transition 4 diagonales */
-    .diag-curtain {
-      position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none;
+    /* =========================================
+       THÈMES & AMBIANCES DYNAMIQUES
+       ========================================= */
+    body {
+      transition: background 1.1s cubic-bezier(0.22, 1, 0.36, 1), color 0.8s ease;
     }
-    .diag-curtain.active { display: block; }
-    .diag-pane {
-      position: absolute; width: 74vmax; height: 74vmax; background: #161312;
-      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
-    }
-    .p-tl { top: -12vmax; left: -12vmax; clip-path: polygon(0 0, 100% 0, 0 100%); }
-    .p-tr { top: -12vmax; right: -12vmax; clip-path: polygon(0 0, 100% 0, 100% 100%); }
-    .p-bl { bottom: -12vmax; left: -12vmax; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-    .p-br { bottom: -12vmax; right: -12vmax; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-    .diag-curtain.open .p-tl { transform: translate(-110%, -110%); }
-    .diag-curtain.open .p-tr { transform: translate(110%, -110%); }
-    .diag-curtain.open .p-bl { transform: translate(-110%, 110%); }
-    .diag-curtain.open .p-br { transform: translate(110%, 110%); }
 
-    /* Écran d'accueil */
-    .welcome {
-      position: relative; z-index: 5; min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 2rem; text-align: center;
-      background:
-        repeating-linear-gradient(45deg, rgba(27,24,23,0.03) 0 1px, transparent 1px 28px),
-        #f6f3ee;
+    /* Accueil & Formulaires : Blanc cassé luxueux */
+    body.theme-home {
+      background: linear-gradient(135deg, #FAF8F4 0%, #F4EFE6 50%, #F8F5F0 100%);
+      color: #241F1A;
     }
-    .engraving {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(3.5rem, 13vw, 8rem);
+
+    /* Mode AMI : Bleu ciel doux et léger */
+    body.theme-ami {
+      background: linear-gradient(160deg, #E8F4FC 0%, #C9E4F6 50%, #DCEEFB 100%);
+      color: #132A3E;
+    }
+
+    /* Mode BESTIE : Rose clair petit coucher de soleil léger */
+    body.theme-bestie {
+      background: radial-gradient(circle at 80% 15%, #FFE8D6 0%, #FFD1DC 55%, #FFE5EC 100%);
+      color: #3D1E2E;
+    }
+
+    /* Mode EX : Vert jaunâtre léger / sauge doré doux */
+    body.theme-ex {
+      background: linear-gradient(155deg, #EFF3DD 0%, #E2E8C0 52%, #F4F1DC 100%);
+      color: #28301B;
+    }
+
+    /* Mode AMOUREUX : Rouge bordeaux luxueux profond */
+    body.theme-amoureux {
+      background: radial-gradient(circle at 50% 25%, #590D22 0%, #3A0412 52%, #1A0208 100%);
+      color: #FFF5F0;
+    }
+
+    /* =========================================
+       CARTES TRANSLUCIDES (GLASSMORPHISM DOUX)
+       ========================================= */
+    .luxury-card {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: background 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease;
+    }
+
+    body.theme-home .luxury-card {
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(184, 152, 102, 0.32);
+      box-shadow: 0 24px 70px rgba(45, 34, 18, 0.08);
+    }
+
+    body.theme-ami .luxury-card {
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(19, 42, 62, 0.12);
+      box-shadow: 0 24px 70px rgba(19, 42, 62, 0.08);
+    }
+
+    body.theme-bestie .luxury-card {
+      background: rgba(255, 250, 252, 0.64);
+      border: 1px solid rgba(122, 46, 78, 0.14);
+      box-shadow: 0 24px 70px rgba(122, 46, 78, 0.1);
+    }
+
+    body.theme-ex .luxury-card {
+      background: rgba(252, 253, 244, 0.66);
+      border: 1px solid rgba(40, 48, 27, 0.13);
+      box-shadow: 0 24px 70px rgba(40, 48, 27, 0.09);
+    }
+
+    body.theme-amoureux .luxury-card {
+      background: rgba(34, 4, 12, 0.68);
+      border: 1px solid rgba(255, 215, 200, 0.22);
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Boutons dynamiques par thème */    .btn-luxury {
       letter-spacing: 0.22em;
-      color: rgba(27,24,23,0.14);
-      user-select: none;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      font-weight: 500;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
-    .welcome-btn {
-      margin-top: 1.5rem; padding: 1rem 1.8rem; border-radius: 999px;
-      border: 1px solid rgba(27,24,23,0.22); background: #fff; color: #1b1817;
-      font-size: 1.05rem; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-    }
-    
-    /* Carte principale */
-    .app {
-      position: relative; z-index: 5; max-width: 760px;
-      margin: 0 auto; padding: 2.5rem 1.25rem 4rem; display: none;
-    }
-    .app.visible { display: block; }
-    .card {
-      background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 24px;
-      padding: clamp(1.5rem, 4vw, 2.75rem);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.12);
-    }
-    .badge {
-      display: inline-block; padding: 0.35rem 0.85rem; border-radius: 999px;
-      font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
-      border: 1px solid var(--border); margin-bottom: 1rem;
-    }
-    input, textarea, select {
-      width: 100%; padding: 0.9rem 1rem; border-radius: 14px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.92);
-      color: #1b1817; font-size: 1rem; margin-top: 0.45rem; margin-bottom: 1rem;
-    }
-    textarea { min-height: 130px; resize: vertical; }
-    button.primary {
-      padding: 0.9rem 1.5rem; border-radius: 14px; border: 0;
-      background: var(--accent); color: var(--btn-text); font-weight: 600; cursor: pointer;
-    }
-    button.ghost {
-      padding: 0.8rem 1.2rem; border-radius: 14px; border: 1px solid var(--border);
-      background: transparent; color: var(--ink); cursor: pointer;
-    }
-    .error { color: #c92a42; font-weight: 600; min-height: 1.5rem; }
-    .shake { animation: shake 0.35s ease; }
-    @keyframes shake {
-      0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); }
+
+    .btn-luxury:hover {
+      transform: translateY(-2px);
     }
 
-    /* Lettres du bas */
-    .letter-text {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
-      line-height: 1.72; white-space: pre-line;
-    }
-    .glyph {
-      display: inline-block; opacity: 0; transform: translateY(14px);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-    .glyph.show { opacity: 1; transform: translateY(0); }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; align-items: center; }
-    .signature {
-      margin-top: 2rem; font-family: "Cormorant Garamond", serif;
-      font-style: italic; font-size: 1.4rem; opacity: 0.9;
+    .btn-luxury:active {
+      transform: translateY(0);
     }
 
-    /* Panneau admin */
-    .admin-backdrop {
-      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.65);
-      display: none; align-items: center; justify-content: center; padding: 1rem;
+    body.theme-home .btn-primary {
+      background: #241F1A;
+      color: #FAF8F4;
+      border: 1px solid #241F1A;
     }
-    .admin-backdrop.open { display: flex; }
-    .admin-modal {
-      width: 100%; max-width: 820px; max-height: 88vh; overflow: auto;
-      background: #fff; color: #1b1817; border-radius: 20px; padding: 1.5rem;
+    body.theme-home .btn-primary:hover {
+      background: #3A3127;
+      box-shadow: 0 12px 30px rgba(36, 31, 26, 0.22);
+    }
+
+    body.theme-ami .btn-primary {
+      background: #132A3E;
+      color: #F0F8FF;
+      border: 1px solid #132A3E;
+    }
+    body.theme-ami .btn-primary:hover {
+      background: #1D3E5B;
+      box-shadow: 0 12px 30px rgba(19, 42, 62, 0.22);
+    }
+
+    body.theme-bestie .btn-primary {
+      background: #5B243E;
+      color: #FFF5F8;
+      border: 1px solid #5B243E;
+    }
+    body.theme-bestie .btn-primary:hover {
+      background: #753050;
+      box-shadow: 0 12px 30px rgba(91, 36, 62, 0.26);
+    }
+
+    body.theme-ex .btn-primary {
+      background: #28301B;
+      color: #F4F6E6;
+      border: 1px solid #28301B;
+    }
+    body.theme-ex .btn-primary:hover {
+      background: #3C4729;
+      box-shadow: 0 12px 30px rgba(40, 48, 27, 0.22);
+    }
+
+    body.theme-amoureux .btn-primary {
+      background: #FFF5F0;
+      color: #3A0412;
+      border: 1px solid #FFF5F0;
+    }
+    body.theme-amoureux .btn-primary:hover {
+      background: #FFE6DC;
+      box-shadow: 0 14px 36px rgba(255, 220, 208, 0.25);
+    }
+
+    .btn-outline-amoureux {
+      border: 1px solid rgba(255, 245, 240, 0.4);
+      color: #FFF5F0;
+      background: transparent;
+    }
+    .btn-outline-amoureux:hover {
+      background: rgba(255, 245, 240, 0.12);
+    }
+
+    .btn-outline-dark {
+      border: 1px solid currentColor;
+      background: transparent;
+      opacity: 0.82;
+    }
+    .btn-outline-dark:hover {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    /* =========================================
+       TRANSITION EN 4 DIAGONALES
+       ========================================= */
+    #diagonal-transition {
+      position: fixed;
+      inset: 0;      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .diag-panel {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    /* 4 triangles qui forment le rectangle complet */
+    .diag-top {
+      background: linear-gradient(180deg, #EFE9DD 0%, #E5DCCB 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+      transform: translate3d(0, -105%, 0);
+    }
+    .diag-right {
+      background: linear-gradient(270deg, #ECE5D7 0%, #DFD5C3 100%);
+      clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+      transform: translate3d(105%, 0, 0);
+    }
+    .diag-bottom {
+      background: linear-gradient(0deg, #EFE9DD 0%, #E4DAC8 100%);
+      clip-path: polygon(0 100%, 100% 100%, 50% 50%);
+      transform: translate3d(0, 105%, 0);
+    }
+    .diag-left {
+      background: linear-gradient(90deg, #ECE5D7 0%, #DFD5C3 100%);
+      clip-path: polygon(0 0, 0 100%, 50% 50%);
+      transform: translate3d(-105%, 0, 0);
+    }
+
+    /* Version sombre pour le mode amoureux */
+    #diagonal-transition.dark-wipe .diag-top,
+    #diagonal-transition.dark-wipe .diag-bottom {
+      background: linear-gradient(180deg, #2B030E 0%, #4A091B 100%);
+    }
+    #diagonal-transition.dark-wipe .diag-left,
+    #diagonal-transition.dark-wipe .diag-right {
+      background: linear-gradient(90deg, #1E020A 0%, #3A0412 100%);
+    }
+
+    /* État fermé (couvre l'écran) */
+    #diagonal-transition.closing .diag-panel {
+      transform: translate3d(0, 0, 0);
+      transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* État ouvert (glisse vers l'extérieur) */
+    #diagonal-transition.opening .diag-top {
+      transform: translate3d(0, -105%, 0);
+    }
+    #diagonal-transition.opening .diag-right {
+      transform: translate3d(105%, 0, 0);
+    }
+    #diagonal-transition.opening .diag-bottom {
+      transform: translate3d(0, 105%, 0);
+    }
+    #diagonal-transition.opening .diag-left {
+      transform: translate3d(-105%, 0, 0);
+    }
+
+    /* Liseré central discret au moment de la fermeture */
+    .diag-seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      opacity: 0;
+      transition: all 0.45s ease;
+      font-family: var(--font-serif-luxury);
+      font-size: 1.5rem;
+      letter-spacing: 0.35em;
+      color: #8C6D3F;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    #diagonal-transition.dark-wipe .diag-seal {
+      color: #F4D8CE;
+    }
+    #diagonal-transition.closing .diag-seal {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* =========================================
+       ANIMATION DES STICKERS FLOTTANTS
+       ========================================= */
+    #stickers-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-sticker {
+      position: absolute;
+      bottom: -10vh;
+      user-select: none;
+      will-change: transform, opacity;
+      animation-name: floatUpLuxury;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes floatUpLuxury {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--sticker-opacity, 0.32);
+      }
+      82% {
+        opacity: var(--sticker-opacity, 0.28);
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 30px), -120vh, 0) rotate(var(--rot, 25deg));
+        opacity: 0;
+      }
+    }
+
+    /* =========================================
+       ANIMATION DU TEXTE PROGRESSIF (DU BAS)
+       ========================================= */
+    .reveal-word {      display: inline-block;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-word.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .declaration-paragraph {
+      margin-bottom: 1.35rem;
+      line-height: 1.9;
+    }
+
+    /* Animation Shake en cas d'erreur */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-5px); }
+      72% { transform: translateX(5px); }
+      90% { transform: translateX(-2px); }
+    }
+    .shake {
+      animation: shakeError 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Animation douce d'entrée des écrans */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.active {
+      display: flex;
+    }
+    .screen.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Filigrane SVG d'accueil */
+    #home-engravings {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.8s ease;
+    }
+    body:not(.theme-home) #home-engravings {
+      opacity: 0;
+    }
+
+    /* Personnalisation fine des champs input */
+    .luxury-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(36, 31, 26, 0.28);
+      border-radius: 0;
+      outline: none;
+      transition: border-color 0.35s ease;
+    }
+    .luxury-input:focus {
+      border-bottom-color: #8C6D3F;
     }
   </style>
 </head>
-<body data-mode="ami">
-  <div class="stickers-layer" id="stickersLayer"></div>
+<body class="theme-home antialiased">
 
-  <div class="diag-curtain" id="diagCurtain">
-    <div class="diag-pane p-tl"></div>
-    <div class="diag-pane p-tr"></div>
-    <div class="diag-pane p-bl"></div>
-    <div class="diag-pane p-br"></div>
+  <!-- =========================================
+       GRAVURES DE FOND LUXUEUSES (2026 — 2027)
+       ========================================= -->
+  <div id="home-engravings" aria-hidden="true">
+    <svg class="w-full h-full opacity-[0.42]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="fineGrid" width="80" height="80" patternUnits="userSpaceOnUse">
+          <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#C6B18B" stroke-width="0.35" opacity="0.45"/>
+        </pattern>
+      </defs>
+      <rect width="1440" height="900" fill="url(#fineGrid)" />
+      <!-- Cadre ornemental doré fin -->
+      <rect x="28" y="28" width="1384" height="844" fill="none" stroke="#B89866" stroke-width="0.9" opacity="0.55" />
+      <rect x="40" y="40" width="1360" height="820" fill="none" stroke="#B89866" stroke-width="0.4" opacity="0.4" />
+      <!-- Diagonales gravées très fines -->
+      <line x1="0" y1="0" x2="1440" y2="900" stroke="#B89866" stroke-width="0.45" opacity="0.32" />
+      <line x1="1440" y1="0" x2="0" y2="900" stroke="#B89866" stroke-width="0.45" opacity="0.32" />
+      <!-- Cercles célestes au centre -->
+      <circle cx="720" cy="450" r="310" fill="none" stroke="#B89866" stroke-width="0.6" opacity="0.38" />
+      <circle cx="720" cy="450" r="326" fill="none" stroke="#B89866" stroke-width="0.35" stroke-dasharray="4 8" opacity="0.42" />
+      <!-- Filigrane 2026 - 2027 -->
+      <text x="50%" y="22%" text-anchor="middle" fill="#A68A5C" font-family="Cormorant Garamond, serif" font-size="140" font-weight="400" letter-spacing="28" opacity="0.14">2026</text>
+      <text x="50%" y="86%" text-anchor="middle" fill="#A68A5C" font-family="Cormorant Garamond, serif" font-size="140" font-weight="400" letter-spacing="28" opacity="0.14">2027</text>
+    </svg>
   </div>
 
-  <section class="welcome" id="welcomeScreen"><div class="engraving" id="engravingSecret" title="5 clics = admin">2026 · 2027</div>
-    <button class="welcome-btn" id="openWelcomeBtn">Salut, appuie pour accéder à ta déclaration 💌</button>
-  </section>
+  <!-- =========================================
+       COUCHE DES STICKERS FLOTTANTS
+       ========================================= -->
+  <div id="stickers-layer" aria-hidden="true"></div>
 
-  <main class="app" id="mainApp">
-    <div class="card" id="stepName">
-      <div class="badge">Étape 1 · Identification</div>
-      <h1 class="serif" style="margin:0 0 0.5rem;font-size:2.2rem;">Entrez votre nom</h1>
-      <input id="nameInput" type="text" placeholder="Ex : Daphné, Hamdane, Light..." autocomplete="off" />
-      <div class="error" id="nameError"></div>
-      <button class="primary" id="goNameBtn">Aller</button>
-    </div>
+  <!-- =========================================
+       TRANSITION EN 4 DIAGONALES
+       ========================================= -->
+  <div id="diagonal-transition" class="opening" aria-hidden="true">
+    <div class="diag-panel diag-top"></div>
+    <div class="diag-panel diag-right"></div>
+    <div class="diag-panel diag-bottom"></div>
+    <div class="diag-panel diag-left"></div>
+    <div class="diag-seal" id="diag-seal-text">2026 · 2027</div>
+  </div>
 
-    <div class="card" id="stepCode" style="display:none;">
-      <div class="badge">Étape 2 · Accès privé</div>
-      <h1 class="serif" style="margin:0 0 0.5rem;font-size:2.2rem;">Entrez votre code secret</h1>
-      <input id="codeInput" type="password" inputmode="numeric" placeholder="Code à 4 chiffres" />
-      <div class="error" id="codeError"></div>
-      <div class="actions">
-        <button class="primary" id="goCodeBtn">Déverrouiller</button>
-        <button class="ghost" id="backNameBtn">Changer de nom</button>
+  <!-- =========================================
+       CONTENEUR PRINCIPAL
+       ========================================= -->  <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-5 py-10 sm:px-8">
+
+    <!-- ÉCRAN 1 : ACCUEIL -->
+    <section id="screen-home" class="screen active visible w-full max-w-xl flex-col items-center text-center">
+      <div class="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.38em] text-[#8C6D3F]">
+        <span class="h-[1px] w-8 bg-[#B89866]/60"></span>
+        <span>2026 — 2027</span>
+        <span class="h-[1px] w-8 bg-[#B89866]/60"></span>
       </div>
-    </div>
 
-    <div class="card" id="stepLetter" style="display:none;">
-      <div class="badge" id="modeBadge">Mode Ami</div>
-      <div class="letter-text" id="letterContent"></div>
-      <div class="signature">— Elioz</div>
-      <div class="actions" id="letterActions"></div>
-    </div>
+      <button
+        id="btn-enter"
+        type="button"
+        class="luxury-card group w-full rounded-2xl px-8 py-14 sm:px-14 sm:py-16 cursor-pointer transition-all duration-500 hover:scale-[1.015] active:scale-[0.99]"
+      >
+        <p class="font-accent italic text-sm sm:text-base text-[#8C6D3F] mb-5 tracking-wide">
+          Une lettre t'attend…
+        </p>
+        <h1 class="font-luxury text-3xl sm:text-4xl md:text-[2.6rem] font-medium leading-[1.3] text-[#241F1A] mb-8">
+          Salut, appuie pour accéder à ta déclaration <span class="inline-block transition-transform duration-500 group-hover:scale-110">💌</span>
+        </h1>
+        <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-[#6E5B42] border-b border-[#B89866]/50 pb-1.5 group-hover:border-[#8C6D3F]">
+          Ouvrir l'enveloppe
+        </span>
+      </button>
+
+      <p class="mt-8 font-luxury italic text-sm tracking-widest text-[#7A6852]/80">
+        — Elioz
+      </p>
+    </section>
+
+    <!-- ÉCRAN 2 : ENTREZ VOTRE NOM -->
+    <section id="screen-name" class="screen w-full max-w-md flex-col items-center text-center">
+      <div id="card-name" class="luxury-card w-full rounded-2xl px-8 py-12 sm:px-12 sm:py-14">
+        <p class="text-[10px] uppercase tracking-[0.36em] text-[#8C6D3F] mb-3">
+          Identification
+        </p>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-medium text-[#241F1A] mb-8">
+          Entrez votre nom
+        </h2>
+
+        <form id="form-name" class="flex flex-col items-center gap-6" novalidate>
+          <div class="w-full">
+            <label for="input-name" class="sr-only">Entrez votre nom</label>
+            <input
+              id="input-name"
+              type="text"
+              autocomplete="off"
+              placeholder="Votre prénom…"
+              class="luxury-input w-full py-3 text-center font-luxury text-2xl sm:text-3xl text-[#241F1A] placeholder:text-[#A89A86]/70"
+            />
+          </div>
+
+          <p id="error-name" class="min-h-[1.5rem] text-sm font-medium text-[#9B2C2C] transition-opacity duration-300 opacity-0"></p>
+
+          <button type="submit" class="btn-luxury btn-primary w-full rounded-full py-4 px-8">
+            Aller
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 3 : ENTREZ VOTRE CODE SECRET -->
+    <section id="screen-code" class="screen w-full max-w-md flex-col items-center text-center">
+      <div id="card-code" class="luxury-card w-full rounded-2xl px-8 py-12 sm:px-12 sm:py-14">
+        <p id="greeting-name-label" class="font-accent italic text-sm text-[#8C6D3F] mb-2"></p>
+        <h2 class="font-luxury text-3xl sm:text-4xl font-medium text-[#241F1A] mb-8">
+          Entrez votre code secret
+        </h2>
+
+        <form id="form-code" class="flex flex-col items-center gap-6" novalidate>
+          <div class="relative w-full">
+            <label for="input-code" class="sr-only">Entrez votre code secret</label>
+            <input
+              id="input-code"
+              type="password"
+              inputmode="numeric"
+              maxlength="8"
+              autocomplete="off"
+              placeholder="••••"
+              class="luxury-input w-full py-3 text-center font-luxury text-3xl tracking-[0.45em] text-[#241F1A] placeholder:text-[#A89A86]/60"
+            />
+            <button
+              id="btn-toggle-code"
+              type="button"
+              aria-label="Afficher ou masquer le code"
+              class="absolute right-1 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-[0.2em] text-[#8C6D3F] hover:text-[#241F1A] px-2 py-1"
+            >
+              Voir
+            </button>
+          </div>
+
+          <p id="error-code" class="min-h-[1.5rem] text-sm font-medium text-[#9B2C2C] transition-opacity duration-300 opacity-0"></p>
+
+          <button type="submit" class="btn-luxury btn-primary w-full rounded-full py-4 px-8">
+            Valider
+          </button>
+
+          <button
+            id="btn-back-to-name"
+            type="button"
+            class="text-[11px] uppercase tracking-[0.22em] text-[#7A6852] hover:text-[#241F1A] transition-colors mt-1"
+          >
+            ← Changer de nom
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 4 : DÉCLARATION -->
+    <section id="screen-declaration" class="screen w-full max-w-2xl flex-col items-center my-6">
+      <article class="luxury-card w-full rounded-3xl px-6 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16">
+        <!-- En-tête de chapitre / mode -->
+        <div class="flex items-center justify-between gap-4 mb-8 pb-5 border-b border-current/10">
+          <span id="mode-badge" class="text-[10px] uppercase tracking-[0.34em] font-medium opacity-75">
+            Chapitre I
+          </span>
+          <button
+            id="btn-skip-anim"
+            type="button"
+            class="text-[10px] uppercase tracking-[0.24em] opacity-65 hover:opacity-100 underline underline-offset-4 transition-opacity cursor-pointer"
+          >
+            Tout afficher
+          </button>
+        </div>
+
+        <!-- Prénom personnalisé en tête de la déclaration -->        <h2 id="decl-person-name" class="font-luxury text-3xl sm:text-4xl font-semibold mb-6">
+          Prénom,
+        </h2>
+
+        <!-- Corps du texte animé progressivement -->
+        <div id="decl-body" class="font-luxury text-[1.18rem] sm:text-[1.32rem] font-normal">
+          <!-- Injecté dynamiquement en JS -->
+        </div>
+
+        <!-- Zone de navigation finale / Bouton Encore -->
+        <div id="decl-footer" class="mt-12 pt-8 border-t border-current/10 flex flex-col items-center gap-6 opacity-0 transition-opacity duration-700">
+          <!-- Bouton "Encore" si un autre mode suit -->
+          <div id="footer-next" class="hidden w-full flex justify-center">
+            <button id="btn-next-mode" type="button" class="btn-luxury btn-primary rounded-full px-12 py-4">
+              Encore
+            </button>
+          </div>
+
+          <!-- Signature & actions finales si dernier mode -->
+          <div id="footer-end" class="hidden w-full flex flex-col items-center gap-8 text-center">
+            <p class="font-accent italic text-2xl sm:text-3xl tracking-wide opacity-90">
+              — Elioz
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+              <button id="btn-close-envelope" type="button" class="btn-luxury btn-primary w-full sm:w-auto rounded-full px-8 py-4">
+                Fermer l'enveloppe
+              </button>
+              <button id="btn-restart" type="button" class="btn-luxury w-full sm:w-auto rounded-full px-8 py-4 btn-outline-dark">
+                Recommencer
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
   </main>
 
-  <div class="admin-backdrop" id="adminModal">
-    <div class="admin-modal">
-      <h2 style="margin-top:0;">Éditeur rapide (Admin)</h2>
-      <p style="font-size:0.9rem;color:#555;">
-        Les modifications sont enregistrées dans ce navigateur. Pour les partager à tous sur GitHub Pages, télécharge <code>config.json</code> et ajoute-le à la racine du dépôt.
-      </p>
-      <label>Personne à modifier</label>
-      <select id="adminPersonSelect"></select>
-      <label>Variantes (séparées par des virgules)</label>
-      <input id="adminVariants" type="text" />
-      <label>Code secret</label>
-      <input id="adminCode" type="text" />
-      <label>Parcours (ex: ami,bestie,amoureux ou ami,ex)</label>
-      <input id="adminFlow" type="text" />
-      <hr />
-      <label>Texte — Mode Ami</label>
-      <textarea id="adminTextAmi"></textarea>
-      <label>Texte — Mode Bestie</label>
-      <textarea id="adminTextBestie"></textarea>
-      <label>Texte — Mode Amoureux</label>
-      <textarea id="adminTextAmoureux"></textarea>
-      <label>Texte — Mode Ex</label>
-      <textarea id="adminTextEx"></textarea>
-      <div class="actions">
-        <button class="primary" id="savePersonBtn">Enregistrer</button>
-        <button class="ghost" id="exportJsonBtn">Télécharger config.json</button>
-        <button class="ghost" id="resetDefaultBtn">Réinitialiser</button>
-        <button class="ghost" id="closeAdminBtn">Fermer</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const STORAGE_KEY = "elioz_declarations_2027_v1";
-    const ADMIN_PIN = "elioz2027";
+    /**
+     * ============================================================
+     *  BASE DE DONNÉES DES PERSONNES & PARCOURS
+     * ============================================================
+     */
+    const PEOPLE = [
+      { variants: ["daphné", "daphne"], code: "4578", path: ["ami", "ex"] },
+      { variants: ["hamdane"], code: "4209", path: ["ami", "bestie", "amoureux"] },
+      { variants: ["light", "lili"], code: "2209", path: ["ami", "bestie", "ex"] },
+      { variants: ["shania", "shani"], code: "2910", path: ["ami", "bestie", "amoureux"] },
+      { variants: ["farelle", "faro"], code: "6645", path: ["ami", "bestie"] },
+      { variants: ["kenza", "kenzou"], code: "1058", path: ["ami", "bestie"] }
+    ];
 
-    const DEFAULT_DATA = {
-      people: [
-        { name: "Daphné", variants: ["daphné", "daphne"], code: "4578", flow: ["ami", "ex"] },{ name: "Hamdane", variants: ["hamdane"], code: "4209", flow: ["ami", "bestie", "amoureux"] },
-        { name: "Light", variants: ["light", "lili"], code: "2209", flow: ["ami", "bestie", "ex"] },
-        { name: "Shania", variants: ["shania", "shani"], code: "2910", flow: ["ami", "bestie", "amoureux"] },
-        { name: "Farelle", variants: ["farelle", "faro"], code: "6645", flow: ["ami", "bestie"] },
-        { name: "Kenza", variants: ["kenza", "kenzou"], code: "1058", flow: ["ami", "bestie"] }
+    /**
+     * Configuration des thèmes, libellés et stickers par mode
+     */
+    const MODE_CONFIG = {
+      ami: {
+        label: "Mode Ami",
+        themeClass: "theme-ami",
+        stickers: ["🫵", "✨"],
+        stickerOpacity: 0.28,
+        seal: "2026 · 2027",
+        darkWipe: false
+      },
+      bestie: {
+        label: "Mode Bestie",
+        themeClass: "theme-bestie",
+        stickers: ["🌸", "🥂", "💖"],
+        stickerOpacity: 0.34,
+        seal: "Bestie",
+        darkWipe: false
+      },
+      ex: {
+        label: "Un mot pour toi",
+        themeClass: "theme-ex",
+        stickers: ["🍂", "🤍"],
+        stickerOpacity: 0.32,
+        seal: "Souvenirs",
+        darkWipe: false
+      },
+      amoureux: {
+        label: "Pour toi",
+        themeClass: "theme-amoureux",
+        stickers: [
+          { symbol: "♥", color: "#000000", size: "12px", opacity: 0.72 },
+          { symbol: "♥", color: "#000000", size: "15px", opacity: 0.65 },
+          { symbol: "❤️", color: "", size: "18px", opacity: 0.42 },
+          { symbol: "💍", color: "", size: "18px", opacity: 0.38 }
+        ],
+        stickerOpacity: 0.45,
+        seal: "Mon amour",
+        darkWipe: true
+      }
+    };
+
+    /**
+     * Textes exacts des 4 modes (format paragraphes, **gras** conservé)
+     */
+    const DECLARATIONS = {      ami: [
+        `En cette fin d'année 2026, je tiens à prendre un instant pour te dire quelque chose que je ne prends peut-être pas assez souvent le temps d'exprimer : **je suis sincèrement reconnaissant de t'avoir eu dans ma vie durant cette année.**`,
+        `Parfois, certaines personnes entrent dans notre quotidien sans forcément se rendre compte de la belle empreinte qu'elles y laissent. Et tu fais partie de ces personnes dont la présence, les échanges, les moments partagés et même les simples conversations ont eu une valeur particulière à mes yeux.`,
+        `Je ne sais pas ce que l'avenir nous réserve, ni de quelle manière les chemins de chacun évolueront, mais je sais une chose : je ne considère absolument pas comme insignifiante la place que tu as occupée dans mon année. Merci pour les moments de joie, les discussions, les sourires et tous ces petits instants qui, sans forcément paraître extraordinaires sur le moment, contribuent à rendre une année plus belle.`,
+        `À l'aube de cette nouvelle année 2027, je te souhaite sincèrement le meilleur. Que cette année t'apporte une santé solide, une paix intérieure véritable, des réussites à la hauteur de tes ambitions et surtout, des raisons de sourire même lorsque la vie se montrera moins généreuse. Que tes efforts portent leurs fruits, que tes projets prennent forme et que tu puisses trouver le bonheur dans les choses les plus simples comme dans les plus grandes victoires.`,
+        `Et surtout, j'espère de tout cœur que nos chemins se croiseront encore en 2027. J'aimerais que cette nouvelle année nous offre de nouvelles occasions de partager de beaux moments, de rire, de discuter et de construire d'autres souvenirs.`,
+        `**Merci simplement d'avoir fait partie de mon histoire en 2026.** Certaines rencontres méritent d'être appréciées, certaines présences méritent d'être reconnues et certaines amitiés méritent de continuer au-delà des années.`,
+        `Prends soin de toi, et que 2027 soit une année magnifique pour toi. ❤️`
       ],
-      texts: {
-        ami: "En cette fin d'année 2026, je tiens à prendre un instant pour te dire quelque chose que je ne prends peut-être pas assez souvent le temps d'exprimer : je suis sincèrement reconnaissant de t'avoir eu dans ma vie durant cette année.\n\nParfois, certaines personnes entrent dans notre quotidien sans forcément se rendre compte de la belle empreinte qu'elles y laissent. Et tu fais partie de ces personnes dont la présence, les échanges, les moments partagés et même les simples conversations ont eu une valeur particulière à mes yeux.\n\nÀ l'aube de cette nouvelle année 2027, je te souhaite sincèrement le meilleur : une santé solide, une paix intérieure véritable, des réussites à la hauteur de tes ambitions et mille raisons de sourire.\n\nMerci simplement d'avoir fait partie de mon histoire en 2026. Prends soin de toi, et que 2027 soit une année magnifique pour toi. ❤️",
-        bestie: "Ma bestie, ❤️\n\nEn cette fin d'année 2026, je ne pouvais absolument pas laisser cette année s'achever sans prendre le temps de t'adresser quelques mots sincères, venant du plus profond de mon cœur.\n\nMerci pour ta présence, ta folie, nos discussions, nos délires et nos moments de complicité. Si je devais retenir une belle chose de cette année 2026, ce serait d'avoir eu la chance de t'avoir dans mon entourage.\n\nBonne année en avance, ma bestie préférée. Je t'apprécie plus que mes mots ne pourront jamais le démontrer. ❤️🥹",
-        amoureux: "À toi, la femme que mon cœur a choisie… ❤️🥹\n\nEn cette dernière journée de l'année 2026, je ne pouvais pas laisser cette année s'achever sans t'écrire quelques mots. Merci pour ton affection, ta présence, tes attentions et cette place que personne d'autre ne peut remplacer.\n\nJe ne veux pas que tu sois simplement un beau souvenir de 2026. Je souhaite que tu sois encore présente dans les plus belles pages de mon 2027. Bonne année 2027, mon amour. Que cette année soit la nôtre. ❤️💍",
-        ex: "En cette dernière journée de l'année 2026, je ressens le besoin de t'adresser quelques mots qui viennent sincèrement du cœur.\n\nNotre histoire appartient peut-être au passé, mais cela n'enlève rien à l'estime et à la considération que je te porte. Je ne regrette pas de t'avoir connue ni les moments que nous avons partagés.\n\nMerci d'avoir fait partie de mon année 2026. Prends bien soin de toi et ne perds jamais cette lumière qui fait de toi une personne particulière. ❤️"
-      }
+      bestie: [
+        `Ma bestie, ❤️`,
+        `En cette fin d'année 2026, je ne pouvais absolument pas laisser cette année s'achever sans prendre le temps de t'adresser quelques mots sincères, venant du plus profond de mon cœur.`,
+        `Je voudrais simplement que tu saches à quel point je suis heureux de t'avoir dans ma vie. Parmi toutes les personnes que cette année a placées sur mon chemin, tu fais incontestablement partie de celles dont la présence a une valeur particulière à mes yeux. Et même si je ne te le dis pas toujours, sache que je t'apprécie énormément.`,
+        `Merci pour ta présence, ta folie, nos discussions, nos délires, nos moments de complicité et toutes ces petites choses qui rendent notre amitié aussi précieuse. Merci d'être cette personne avec qui l'on peut parfois parler de tout et de rien, rire sans raison particulière et simplement profiter de l'instant. Tu as certainement contribué, à ta manière, à rendre mon année plus belle.`,
+        `Je ne prétendrai pas que tout a toujours été parfait, mais je sais que les personnes sincères sont rares et que les amitiés qui méritent d'être préservées ne doivent jamais être considérées comme acquises. C'est pourquoi je tiens à te rappeler que ta place dans ma vie n'est pas anodine.`,
+        `Pour cette nouvelle année 2027, je prie sincèrement pour que la vie te réserve ses plus belles surprises. Que tes larmes deviennent des sourires, que tes inquiétudes deviennent des certitudes, que tes efforts se transforment en réussites et que chacun de tes rêves trouve progressivement le chemin de la réalité.`,
+        `Je te souhaite une année remplie d'amour, de santé, de bonheur, de réussite et de belles rencontres. J'espère surtout que tu ne manqueras jamais de raisons de sourire et que, même dans tes journées les plus difficiles, tu trouveras toujours la force de continuer à avancer.`,
+        `Et surtout, j'espère que 2027 nous donnera encore plus de souvenirs à construire ensemble. J'espère te revoir, partager de nouveaux délires avec toi, multiplier les conversations interminables et continuer à faire vivre cette belle complicité qui nous unit.`,
+        `**Si je devais retenir une belle chose de cette année 2026, ce serait certainement d'avoir eu la chance de t'avoir dans mon entourage.**`,
+        `Ne change pas pour plaire au monde, ne doute jamais de ta valeur et n'oublie surtout pas que tu es une personne formidable qui mérite énormément de belles choses.`,
+        `Merci d'être ma bestie, merci d'être toi et merci d'exister dans mon petit monde.`,
+        `On se retrouve en 2027 pour écrire encore de plus belles pages ! ❤️🥹`,
+        `**Bonne année en avance, ma bestie préférée. Je t'apprécie plus que mes mots ne pourront jamais le démontrer.**`
+      ],
+      ex: [
+        `En cette dernière journée de l'année 2026, je ressens le besoin de t'adresser quelques mots qui viennent sincèrement du cœur.`,
+        `Malgré le temps qui passe, les chemins qui se séparent et les circonstances qui changent, je tiens à ce que tu saches que tu demeures une personne que j'apprécie énormément. Notre histoire appartient peut-être au passé, mais cela n'enlève absolument rien à la valeur que tu as eue dans ma vie, ni à l'estime et à la considération que je continue de te porter.`,
+        `Je ne regrette pas de t'avoir connue, encore moins les moments que nous avons partagés. Chaque personne que nous rencontrons nous laisse quelque chose, une leçon, un souvenir, une émotion ou simplement une manière différente de voir certaines choses. Et toi, tu as incontestablement laissé une empreinte dans mon parcours.`,
+        `Je ne sais pas comment les choses évolueront entre nous à l'avenir, mais je souhaite sincèrement que la vie te soit douce, qu'elle t'épargne autant que possible les peines inutiles et qu'elle t'accorde tout ce que ton cœur espère. Tu mérites de connaître le bonheur, la tranquillité, la réussite et surtout cette paix intérieure que rien ni personne ne devrait pouvoir te retirer.`,
+        `Pour cette nouvelle année 2027, je te souhaite de devenir encore plus épanouie, de réaliser tes rêves, de dépasser tes difficultés et de trouver mille raisons de sourire. J'espère également que nous aurons l'occasion de nous revoir, de partager quelques conversations, de rire ensemble et de garder, malgré notre passé, une belle considération l'un pour l'autre.`,
+        `Je veux simplement que tu saches que je ne te souhaite que du bien. Il n'est pas nécessaire que deux personnes continuent à partager la même histoire pour qu'elles puissent continuer à se souhaiter sincèrement le bonheur.`,
+        `**Merci d'avoir fait partie de mon année 2026 et, d'une certaine manière, de mon histoire.** Que 2027 t'apporte tout ce que 2026 n'aura pas réussi à t'offrir.`,
+        `Prends bien soin de toi. Et surtout, ne perds jamais cette lumière qui fait de toi une personne particulière. ❤️`
+      ],
+      amoureux: [
+        `À toi, la femme que mon cœur a choisie… ❤️🥹`,
+        `En cette dernière journée de l'année 2026, je ne pouvais pas laisser cette année s'achever sans prendre le temps de t'écrire quelques mots. Des mots qui, je l'espère, sauront exprimer ne serait-ce qu'une petite partie de tout ce que je ressens pour toi.`,
+        `Avant toute chose, je veux te remercier. Merci d'avoir fait partie de ma vie durant cette année, merci pour ton affection, ta présence, tes attentions, nos conversations, nos petits moments de complicité et même ces instants où les mots n'étaient pas forcément nécessaires pour ressentir que l'on comptait l'un pour l'autre.`,
+        `Tu sais, il y a des personnes que l'on rencontre, que l'on apprécie, puis il y a celles qui finissent par occuper une place que personne d'autre ne peut véritablement remplacer. Pour moi, tu fais partie de cette dernière catégorie.`,
+        `Je ne prétends pas être un homme parfait. Je sais que j'ai mes défauts, mes maladresses, mes moments de silence et parfois mes difficultés à exprimer correctement ce que je ressens. Mais une chose est certaine : l'affection que je te porte est sincère. Je ne veux pas seulement être présent dans tes beaux jours, je souhaite également être une personne sur laquelle tu peux compter lorsque les choses deviennent plus difficiles.`,
+        `Je veux te voir sourire, te voir réussir, te voir réaliser tes rêves et devenir chaque jour une meilleure version de toi-même. Je veux être fier de tes victoires, t'encourager dans tes moments de doute et célébrer avec toi les petites comme les grandes choses de la vie.`,
+        `Pour cette nouvelle année 2027, mon plus beau souhait n'est pas simplement de recevoir de belles choses de la vie, mais de pouvoir continuer à en partager avec toi. J'espère que nous aurons encore énormément de souvenirs à construire, de rires à partager, de conversations à prolonger et de projets à réaliser ensemble.`,
+        `Je nous souhaite davantage de compréhension, de patience, de confiance, de complicité et surtout un amour qui grandit malgré les difficultés. Que cette nouvelle année nous apprenne encore à mieux nous comprendre, à mieux nous aimer et à ne jamais oublier pourquoi nous avons choisi de nous accorder une place dans nos vies.`,
+        `Je ne sais pas exactement ce que 2027 nous réserve, mais j'espère sincèrement que nous y trouverons encore une multitude de raisons de nous choisir mutuellement.`,
+        `Et si je devais formuler un souhait particulier pour toi, ce serait celui-ci : que tu ne manques jamais d'amour, que tu ne doutes jamais de ta valeur et que la vie te donne bien plus que ce que tu oses espérer.`,
+        `**Merci d'être cette femme que j'aime, cette personne qui compte tant pour moi et cette belle partie de mon histoire.**`,
+        `Je ne veux pas que tu sois simplement un beau souvenir de 2026. Je souhaite que tu sois encore présente dans les plus belles pages de mon 2027 et, si la vie nous le permet, dans celles de nombreuses autres années à venir.`,
+        `Je t'aime, et j'espère que cette nouvelle année sera aussi belle que l'amour que je souhaite continuer à construire avec toi.`,
+        `**Bonne année 2027, mon amour. Que cette année soit la nôtre.** ❤️💍`
+      ]
     };
 
-    const STICKERS = {
-      ami: ["🫵", "✨", "🫵", "✨"],
-      bestie: ["🌸", "🥂", "💖", "🌸"],
-      ex: ["🍂", "🤍", "🍂", "🤍"],
-      amoureux: ["♥", "❤️", "💍", "♥"]
+    /**
+     * État courant de l'application
+     */
+    const state = {
+      person: null,
+      displayName: "",
+      currentStepIndex: 0,
+      revealTimer: null,
+      isRevealing: false
     };
 
-    let state = { data: structuredClone(DEFAULT_DATA), person: null, stepIndex: 0, clicks: 0 };
+    /**
+     * Références DOM
+     */    const diagEl = document.getElementById("diagonal-transition");
+    const diagSealText = document.getElementById("diag-seal-text");
+    const stickersLayer = document.getElementById("stickers-layer");
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+    const screens = {
+      home: document.getElementById("screen-home"),
+      name: document.getElementById("screen-name"),
+      code: document.getElementById("screen-code"),
+      declaration: document.getElementById("screen-declaration")
+    };
+
+    const formName = document.getElementById("form-name");
+    const inputName = document.getElementById("input-name");
+    const errorName = document.getElementById("error-name");
+    const cardName = document.getElementById("card-name");
+
+    const formCode = document.getElementById("form-code");
+    const inputCode = document.getElementById("input-code");
+    const errorCode = document.getElementById("error-code");
+    const cardCode = document.getElementById("card-code");
+    const greetingNameLabel = document.getElementById("greeting-name-label");
+
+    const modeBadge = document.getElementById("mode-badge");
+    const declPersonName = document.getElementById("decl-person-name");
+    const declBody = document.getElementById("decl-body");
+    const declFooter = document.getElementById("decl-footer");
+    const footerNext = document.getElementById("footer-next");
+    const footerEnd = document.getElementById("footer-end");
+    const btnSkipAnim = document.getElementById("btn-skip-anim");
+    const btnRestart = document.getElementById("btn-restart");
+    const btnCloseEnvelope = document.getElementById("btn-close-envelope");
+
+    /**
+     * Utilitaires de normalisation et formatage
+     */
+    function normalizeText(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
     }
 
-    async function initData() {
-      try {
-        const res = await fetch("./config.json", { cache: "no-store" });
-        if (res.ok) {
-          const json = await res.json();
-          if (json && Array.isArray(json.people) && json.texts) {
-            state.data = json;
-            return;
-          }
-        }
-      } catch {}
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) state.data = JSON.parse(saved);
-      } catch {}
+    function capitalizeName(str) {
+      const cleaned = str.trim();
+      if (!cleaned) return "";
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1).toLowerCase();
     }
 
-    function normalize(str) {
-      return (str || "").trim().toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
-    }
+    /**
+     * Transition cinématographique en 4 diagonales
+     */
+    function runDiagonalTransition(onMidpoint, options = {}) {
+      const { seal = "2026 · 2027", darkWipe = false } = options;
+      diagSealText.textContent = seal;
+      diagEl.classList.toggle("dark-wipe", darkWipe);
 
-    function renderStickers(mode) {
-      const layer = document.getElementById("stickersLayer");
-      layer.innerHTML = "";
-      const list = STICKERS[mode] || STICKERS.ami;
-      for (let i = 0; i < 16; i++) {
-        const el = document.createElement("div");
-        const glyph = list[i % list.length];
-        el.className = "sticker" + (mode === "amoureux" && glyph === "♥" ? " noir" : "");
-        el.textContent = glyph;
-        el.style.left = ((i * 19) % 94) + "%";
-        el.style.top = ((i * 27) % 90) + "%";
-        el.style.animationDelay = (i * 0.45) + "s";
-        layer.appendChild(el);
-      }
-    }
+      // Fermeture des 4 panneaux
+      diagEl.classList.remove("opening");
+      diagEl.classList.add("closing");
 
-    function playTransition(cb) {
-      const curtain = document.getElementById("diagCurtain");
-      curtain.classList.add("active");
-      requestAnimationFrame(() => requestAnimationFrame(() => curtain.classList.add("open")));
       setTimeout(() => {
-        cb();
-        curtain.classList.remove("open");
-        setTimeout(() => curtain.classList.remove("active"), 900);
-      }, 650);
+        if (typeof onMidpoint === "function") onMidpoint();
+        // Ouverture des 4 panneaux vers l'extérieur
+        setTimeout(() => {
+          diagEl.classList.remove("closing");
+          diagEl.classList.add("opening");
+        }, 180);
+      }, 920);
     }
 
-    function animateGlyphs(text) {
-      const container = document.getElementById("letterContent");
-      container.innerHTML = "";
-      const chars = Array.from(text);
-      chars.forEach((ch, idx) => {
-        const span = document.createElement("span");
-        span.className = "glyph";
-        span.textContent = ch;
-        container.appendChild(span);
-        setTimeout(() => span.classList.add("show"), Math.min(idx * 14, 1800));
+    /**
+     * Changement d'écran fluide
+     */
+    function showScreen(targetKey) {
+      Object.values(screens).forEach((s) => {
+        s.classList.remove("active", "visible");
       });
-    }
-
-    function showDeclaration() {
-      const mode = state.person.flow[state.stepIndex];
-      document.body.dataset.mode = mode;
-      renderStickers(mode);
-      document.getElementById("stepName").style.display = "none";
-      document.getElementById("stepCode").style.display = "none";
-      document.getElementById("stepLetter").style.display = "block";
-      document.getElementById("modeBadge").textContent = "Mode " + mode.charAt(0).toUpperCase() + mode.slice(1);
-
-      const bodyText = `${state.person.name},\n\n${state.data.texts[mode] || ""}`;
-      animateGlyphs(bodyText);
-
-      const actions = document.getElementById("letterActions");
-      actions.innerHTML = "";
-
-      const showAll = document.createElement("button");
-      showAll.className = "ghost";
-      showAll.textContent = "Tout afficher";
-      showAll.onclick = () => document.querySelectorAll(".glyph").forEach(g => g.classList.add("show"));
-      actions.appendChild(showAll);
-
-      if (state.stepIndex < state.person.flow.length - 1) {
-        const nextBtn = document.createElement("button");
-        nextBtn.className = "primary";
-        nextBtn.textContent = "Encore";
-        nextBtn.onclick = () => { state.stepIndex++; showDeclaration(); };
-        actions.appendChild(nextBtn);
-      } else {
-        const restartBtn = document.createElement("button");
-        restartBtn.className = "primary";
-        restartBtn.textContent = "Recommencer";
-        restartBtn.onclick = () => { state.stepIndex = 0; showDeclaration(); };
-        actions.appendChild(restartBtn);
-
-        const closeBtn = document.createElement("button");
-        closeBtn.className = "ghost";
-        closeBtn.textContent = "Fermer l'enveloppe";
-        closeBtn.onclick = () => {
-          document.getElementById("mainApp").classList.remove("visible");
-          document.getElementById("welcomeScreen").style.display = "flex";
-          document.body.dataset.mode = "ami";
-          renderStickers("ami");
-        };
-        actions.appendChild(closeBtn);
-      }
-    }
-
-    document.getElementById("openWelcomeBtn").onclick = () => {
-      playTransition(() => {
-        document.getElementById("welcomeScreen").style.display = "none";
-        document.getElementById("mainApp").classList.add("visible");
+      const target = screens[targetKey];
+      target.classList.add("active");
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          target.classList.add("visible");
+        });
       });
-    };
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    document.getElementById("goNameBtn").onclick = () => {
-      const val = normalize(document.getElementById("nameInput").value);
-      const found = state.data.people.find(p =>
-        normalize(p.name) === val || (p.variants || []).some(v => normalize(v) === val)
+    /**
+     * Changement de thème et génération des stickers flottants
+     */
+    function setTheme(themeClass) {
+      document.body.classList.remove(
+        "theme-home",
+        "theme-ami",
+        "theme-bestie",
+        "theme-ex",
+        "theme-amoureux"
       );
-      const err = document.getElementById("nameError");
-      if (!found) {
-        err.textContent = "wesh t'es qui toi ? 🙄";
-        document.getElementById("stepName").classList.remove("shake");
-        void document.getElementById("stepName").offsetWidth;
-        document.getElementById("stepName").classList.add("shake");
-        return;
+      document.body.classList.add(themeClass);
+    }
+
+    function renderStickers(modeKey) {
+      stickersLayer.innerHTML = "";
+      if (!modeKey || !MODE_CONFIG[modeKey]) return;
+
+      const config = MODE_CONFIG[modeKey];
+      const count = modeKey === "amoureux" ? 26 : 18;
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "floating-sticker";
+
+        const raw = config.stickers[Math.floor(Math.random() * config.stickers.length)];
+        if (typeof raw === "string") {
+          el.textContent = raw;
+          el.style.fontSize = `${14 + Math.random() * 14}px`;
+          el.style.setProperty("--sticker-opacity", (config.stickerOpacity * (0.75 + Math.random() * 0.4)).toFixed(2));
+        } else {
+          el.textContent = raw.symbol;
+          el.style.fontSize = raw.size;
+          if (raw.color) el.style.color = raw.color;
+          el.style.setProperty("--sticker-opacity", raw.opacity);
+        }
+
+        el.style.left = `${Math.random() * 98}%`;
+        el.style.setProperty("--drift-x", `${(Math.random() - 0.5) * 90}px`);
+        el.style.setProperty("--rot", `${(Math.random() - 0.5) * 50}deg`);
+        el.style.animationDuration = `${11 + Math.random() * 12}s`;
+        el.style.animationDelay = `${-Math.random() * 18}s`;
+
+        stickersLayer.appendChild(el);
       }
-      err.textContent = "";
-      state.person = found;
-      document.getElementById("stepName").style.display = "none";
-      document.getElementById("stepCode").style.display = "block";
-    };
+    }
 
-    document.getElementById("backNameBtn").onclick = () => {
-      document.getElementById("stepCode").style.display = "none";
-      document.getElementById("stepName").style.display = "block";
-    };
+    /**
+     * Erreur stylisée avec légère animation shake
+     */
+    function triggerError(errorEl, cardEl, message = "wesh t'es qui toi ? 🫵🙄") {
+      errorEl.textContent = message;
+      errorEl.classList.remove("opacity-0");
+      cardEl.classList.remove("shake");
+      void cardEl.offsetWidth; // Force reflow
+      cardEl.classList.add("shake");
+    }
 
-    document.getElementById("goCodeBtn").onclick = () => {
-      const code = document.getElementById("codeInput").value.trim();
-      const err = document.getElementById("codeError");
-      if (code !== String(state.person.code)) {
-        err.textContent = "wesh t'es qui toi ? 🙄";
-        document.getElementById("stepCode").classList.remove("shake");
-        void document.getElementById("stepCode").offsetWidth;
-        document.getElementById("stepCode").classList.add("shake");
-        return;
-      }
-      err.textContent = "";
-      state.stepIndex = 0;
-      showDeclaration();
-    };
+    function clearError(errorEl) {      errorEl.textContent = "";
+      errorEl.classList.add("opacity-0");
+    }
 
-    document.getElementById("engravingSecret").onclick = () => {
-      state.clicks++;
-      if (state.clicks < 5) return;
-      state.clicks = 0;
-      const pin = prompt("Code maître admin :");
-      if (pin !== ADMIN_PIN) return alert("wesh t'es qui toi ? 🙄");
-      openAdmin();
-    };
+    /**
+     * Construction du texte progressif mot par mot (avec gras **...**)
+     */
+    function buildDeclarationContent(modeKey) {
+      const paragraphs = DECLARATIONS[modeKey] || [];
+      declBody.innerHTML = "";
+      const allSpans = [];
 
-    function openAdmin() {
-      const sel = document.getElementById("adminPersonSelect");
-      sel.innerHTML = "";
-      state.data.people.forEach((p, idx) => {
-        const opt = document.createElement("option");
-        opt.value = idx;
-        opt.textContent = p.name;
-        sel.appendChild(opt);
+      paragraphs.forEach((rawText) => {
+        const p = document.createElement("p");
+        p.className = "declaration-paragraph";
+
+        // Découpe en segments gras et normaux
+        const parts = rawText.split(/(\*\*.*?\*\*)/g);
+        parts.forEach((part) => {
+          if (!part) return;
+          const isBold = part.startsWith("**") && part.endsWith("**");
+          const clean = isBold ? part.slice(2, -2) : part;
+          const words = clean.split(/(\s+)/);
+
+          words.forEach((token) => {            if (/^\s+$/.test(token)) {
+              p.appendChild(document.createTextNode(" "));
+              return;
+            }
+            if (!token) return;
+            const span = document.createElement("span");
+            span.className = isBold ? "reveal-word font-semibold" : "reveal-word";
+            span.textContent = token;
+            p.appendChild(span);
+            allSpans.push(span);
+          });
+        });
+
+        declBody.appendChild(p);
       });
-      fillAdminForm(0);
-      sel.onchange = () => fillAdminForm(Number(sel.value));
-      document.getElementById("adminTextAmi").value = state.data.texts.ami || "";
-      document.getElementById("adminTextBestie").value = state.data.texts.bestie || "";
-      document.getElementById("adminTextAmoureux").value = state.data.texts.amoureux || "";
-      document.getElementById("adminTextEx").value = state.data.texts.ex || "";
-      document.getElementById("adminModal").classList.add("open");
+
+      return allSpans;
     }
 
-    function fillAdminForm(idx) {const p = state.data.people[idx];
-      document.getElementById("adminVariants").value = (p.variants || []).join(", ");
-      document.getElementById("adminCode").value = p.code;
-      document.getElementById("adminFlow").value = (p.flow || []).join(",");
+    /**
+     * Animation progressive du texte (fluide)
+     */
+    function startProgressiveReveal(spans) {
+      stopProgressiveReveal();
+      state.isRevealing = true;
+      btnSkipAnim.classList.remove("hidden");
+      declFooter.classList.remove("opacity-100");
+      declFooter.classList.add("opacity-0");
+
+      let idx = 0;
+      const step = 1;
+      const intervalMs = 42;
+
+      state.revealTimer = setInterval(() => {
+        for (let i = 0; i < step && idx < spans.length; i++, idx++) {
+          spans[idx].classList.add("visible");
+        }
+        if (idx >= spans.length) {
+          finishReveal();
+        }
+      }, intervalMs);
     }
 
-    document.getElementById("savePersonBtn").onclick = () => {
-      const idx = Number(document.getElementById("adminPersonSelect").value);
-      const p = state.data.people[idx];
-      p.variants = document.getElementById("adminVariants").value.split(",").map(s => s.trim()).filter(Boolean);
-      p.code = document.getElementById("adminCode").value.trim();
-      p.flow = document.getElementById("adminFlow").value.split(",").map(s => s.trim()).filter(Boolean);
-      state.data.texts.ami = document.getElementById("adminTextAmi").value;
-      state.data.texts.bestie = document.getElementById("adminTextBestie").value;
-      state.data.texts.amoureux = document.getElementById("adminTextAmoureux").value;
-      state.data.texts.ex = document.getElementById("adminTextEx").value;
-      saveData();
-      alert("Enregistré !");
-    };
+    function stopProgressiveReveal() {
+      if (state.revealTimer) {
+        clearInterval(state.revealTimer);
+        state.revealTimer = null;
+      }
+      state.isRevealing = false;
+    }
 
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "config.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    };
+    function revealAllImmediately() {
+      stopProgressiveReveal();
+      const spans = declBody.querySelectorAll(".reveal-word");
+      spans.forEach((s) => s.classList.add("visible"));
+      finishReveal();
+    }
 
-    document.getElementById("resetDefaultBtn").onclick = () => {
-      localStorage.removeItem(STORAGE_KEY);
-      state.data = structuredClone(DEFAULT_DATA);
-      openAdmin();
-    };
+    function finishReveal() {
+      stopProgressiveReveal();
+      btnSkipAnim.classList.add("hidden");
+      declFooter.classList.remove("opacity-0");
+      declFooter.classList.add("opacity-100");
+    }
 
-    document.getElementById("closeAdminBtn").onclick = () => {
-      document.getElementById("adminModal").classList.remove("open");
-    };
+    /**
+     * Affiche le mode courant selon l'index de parcours de la personne
+     */
+    function renderCurrentDeclaration() {
+      const modeKey = state.person.path[state.currentStepIndex];
+      const config = MODE_CONFIG[modeKey];
+      const isLast = state.currentStepIndex === state.person.path.length - 1;
 
-    initData().then(() => renderStickers("ami"));
+      setTheme(config.themeClass);
+      renderStickers(modeKey);
+
+      modeBadge.textContent = config.label;
+      declPersonName.textContent = `${state.displayName},`;
+
+      // Styles des boutons de fin selon le mode (contraste optimal pour amoureux)
+      if (modeKey === "amoureux") {
+        btnRestart.className = "btn-luxury w-full sm:w-auto rounded-full px-8 py-4 btn-outline-amoureux";
+      } else {
+        btnRestart.className = "btn-luxury w-full sm:w-auto rounded-full px-8 py-4 btn-outline-dark";
+      }
+
+      if (isLast) {
+        footerNext.classList.add("hidden");
+        footerEnd.classList.remove("hidden");
+      } else {
+        footerEnd.classList.add("hidden");
+        footerNext.classList.remove("hidden");
+      }
+
+      const spans = buildDeclarationContent(modeKey);
+      showScreen("declaration");
+      startProgressiveReveal(spans);
+    }
+
+    /**
+     * ============================================================
+     *  GESTIONNAIRES D'ÉVÉNEMENTS
+     * ============================================================
+     */
+
+    // 1. Clic sur l'écran d'accueil
+    document.getElementById("btn-enter").addEventListener("click", () => {
+      runDiagonalTransition(() => {
+        showScreen("name");
+        setTimeout(() => inputName.focus(), 400);
+      });
+    });
+
+    // 2. Soumission du nom
+    formName.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearError(errorName);
+      const rawName = inputName.value;
+      const norm = normalizeText(rawName);
+      const found = PEOPLE.find((p) =>
+        p.variants.some((v) => normalizeText(v) === norm)
+      );
+
+      if (!found) {
+        triggerError(errorName, cardName);
+        return;
+      }
+
+      state.person = found;
+      state.displayName = capitalizeName(rawName);
+      state.currentStepIndex = 0;
+
+      greetingNameLabel.textContent = `Bonjour ${state.displayName}`;
+      inputCode.value = "";
+      clearError(errorCode);
+
+      runDiagonalTransition(() => {
+        showScreen("code");
+        setTimeout(() => inputCode.focus(), 400);
+      }, { seal: state.displayName });
+    });
+
+    // Retour au nom
+    document.getElementById("btn-back-to-name").addEventListener("click", () => {
+      clearError(errorCode);
+      showScreen("name");
+    });
+
+    // Voir / masquer le code secret
+    const btnToggleCode = document.getElementById("btn-toggle-code");
+    btnToggleCode.addEventListener("click", () => {
+      const isHidden = inputCode.type === "password";
+      inputCode.type = isHidden ? "text" : "password";
+      btnToggleCode.textContent = isHidden ? "Cacher" : "Voir";
+    });
+
+    // 3. Validation du code secret
+    formCode.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearError(errorCode);
+
+      const enteredCode = inputCode.value.trim();
+      if (!state.person || enteredCode !== state.person.code) {
+        triggerError(errorCode, cardCode);
+        return;
+      }
+
+      const firstMode = state.person.path[0];
+      const firstConfig = MODE_CONFIG[firstMode];
+      runDiagonalTransition(() => {
+        renderCurrentDeclaration();
+      }, { seal: firstConfig.seal, darkWipe: firstConfig.darkWipe });
+    });
+
+    // 4. Bouton "Tout afficher"
+    btnSkipAnim.addEventListener("click", () => {
+      revealAllImmediately();
+    });
+
+    // 5. Bouton "Encore" (mode suivant)
+    document.getElementById("btn-next-mode").addEventListener("click", () => {
+      if (!state.person) return;
+      if (state.currentStepIndex < state.person.path.length - 1) {
+        state.currentStepIndex++;
+        const nextMode = state.person.path[state.currentStepIndex];
+        const nextConfig = MODE_CONFIG[nextMode];
+        runDiagonalTransition(() => {
+          renderCurrentDeclaration();
+        }, { seal: nextConfig.seal, darkWipe: nextConfig.darkWipe });
+      }
+    });
+
+    // 6. Bouton "Recommencer" (revient au début du parcours de la même personne)
+    btnRestart.addEventListener("click", () => {
+      if (!state.person) return;
+      state.currentStepIndex = 0;
+      const firstConfig = MODE_CONFIG[state.person.path[0]];
+      runDiagonalTransition(() => {
+        renderCurrentDeclaration();
+      }, { seal: firstConfig.seal, darkWipe: firstConfig.darkWipe });
+    });
+
+    // 7. Bouton "Fermer l'enveloppe" (retourne à l'accueil)
+    btnCloseEnvelope.addEventListener("click", () => {
+      stopProgressiveReveal();
+      runDiagonalTransition(() => {
+        state.person = null;
+        state.displayName = "";
+        state.currentStepIndex = 0;
+        inputName.value = "";
+        inputCode.value = "";
+        clearError(errorName);
+        clearError(errorCode);
+        renderStickers(null);
+        setTheme("theme-home");
+        showScreen("home");
+      }, { seal: "— Elioz —", darkWipe: false });
+    });
   </script>
 </body>
 </html>
