@@ -56,8 +56,7 @@
     /* Stickers flottants */
     .stickers-layer {
       position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1;
-    }
-    .sticker {
+    }.sticker {
       position: absolute; font-size: 1.5rem; opacity: 0.28;
       animation: floatSticker 9s ease-in-out infinite;
     }
@@ -112,7 +111,7 @@
       border: 1px solid rgba(27,24,23,0.22); background: #fff; color: #1b1817;
       font-size: 1.05rem; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.08);
     }
-
+    
     /* Carte principale */
     .app {
       position: relative; z-index: 5; max-width: 760px;
@@ -137,4 +136,378 @@
     }
     textarea { min-height: 130px; resize: vertical; }
     button.primary {
-      padding: 0.9rem 1.5rem; border-radius: 14px; border:
+      padding: 0.9rem 1.5rem; border-radius: 14px; border: 0;
+      background: var(--accent); color: var(--btn-text); font-weight: 600; cursor: pointer;
+    }
+    button.ghost {
+      padding: 0.8rem 1.2rem; border-radius: 14px; border: 1px solid var(--border);
+      background: transparent; color: var(--ink); cursor: pointer;
+    }
+    .error { color: #c92a42; font-weight: 600; min-height: 1.5rem; }
+    .shake { animation: shake 0.35s ease; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); }
+    }
+
+    /* Lettres du bas */
+    .letter-text {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      line-height: 1.72; white-space: pre-line;
+    }
+    .glyph {
+      display: inline-block; opacity: 0; transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .glyph.show { opacity: 1; transform: translateY(0); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; align-items: center; }
+    .signature {
+      margin-top: 2rem; font-family: "Cormorant Garamond", serif;
+      font-style: italic; font-size: 1.4rem; opacity: 0.9;
+    }
+
+    /* Panneau admin */
+    .admin-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,0.65);
+      display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .admin-backdrop.open { display: flex; }
+    .admin-modal {
+      width: 100%; max-width: 820px; max-height: 88vh; overflow: auto;
+      background: #fff; color: #1b1817; border-radius: 20px; padding: 1.5rem;
+    }
+  </style>
+</head>
+<body data-mode="ami">
+  <div class="stickers-layer" id="stickersLayer"></div>
+
+  <div class="diag-curtain" id="diagCurtain">
+    <div class="diag-pane p-tl"></div>
+    <div class="diag-pane p-tr"></div>
+    <div class="diag-pane p-bl"></div>
+    <div class="diag-pane p-br"></div>
+  </div>
+
+  <section class="welcome" id="welcomeScreen"><div class="engraving" id="engravingSecret" title="5 clics = admin">2026 · 2027</div>
+    <button class="welcome-btn" id="openWelcomeBtn">Salut, appuie pour accéder à ta déclaration 💌</button>
+  </section>
+
+  <main class="app" id="mainApp">
+    <div class="card" id="stepName">
+      <div class="badge">Étape 1 · Identification</div>
+      <h1 class="serif" style="margin:0 0 0.5rem;font-size:2.2rem;">Entrez votre nom</h1>
+      <input id="nameInput" type="text" placeholder="Ex : Daphné, Hamdane, Light..." autocomplete="off" />
+      <div class="error" id="nameError"></div>
+      <button class="primary" id="goNameBtn">Aller</button>
+    </div>
+
+    <div class="card" id="stepCode" style="display:none;">
+      <div class="badge">Étape 2 · Accès privé</div>
+      <h1 class="serif" style="margin:0 0 0.5rem;font-size:2.2rem;">Entrez votre code secret</h1>
+      <input id="codeInput" type="password" inputmode="numeric" placeholder="Code à 4 chiffres" />
+      <div class="error" id="codeError"></div>
+      <div class="actions">
+        <button class="primary" id="goCodeBtn">Déverrouiller</button>
+        <button class="ghost" id="backNameBtn">Changer de nom</button>
+      </div>
+    </div>
+
+    <div class="card" id="stepLetter" style="display:none;">
+      <div class="badge" id="modeBadge">Mode Ami</div>
+      <div class="letter-text" id="letterContent"></div>
+      <div class="signature">— Elioz</div>
+      <div class="actions" id="letterActions"></div>
+    </div>
+  </main>
+
+  <div class="admin-backdrop" id="adminModal">
+    <div class="admin-modal">
+      <h2 style="margin-top:0;">Éditeur rapide (Admin)</h2>
+      <p style="font-size:0.9rem;color:#555;">
+        Les modifications sont enregistrées dans ce navigateur. Pour les partager à tous sur GitHub Pages, télécharge <code>config.json</code> et ajoute-le à la racine du dépôt.
+      </p>
+      <label>Personne à modifier</label>
+      <select id="adminPersonSelect"></select>
+      <label>Variantes (séparées par des virgules)</label>
+      <input id="adminVariants" type="text" />
+      <label>Code secret</label>
+      <input id="adminCode" type="text" />
+      <label>Parcours (ex: ami,bestie,amoureux ou ami,ex)</label>
+      <input id="adminFlow" type="text" />
+      <hr />
+      <label>Texte — Mode Ami</label>
+      <textarea id="adminTextAmi"></textarea>
+      <label>Texte — Mode Bestie</label>
+      <textarea id="adminTextBestie"></textarea>
+      <label>Texte — Mode Amoureux</label>
+      <textarea id="adminTextAmoureux"></textarea>
+      <label>Texte — Mode Ex</label>
+      <textarea id="adminTextEx"></textarea>
+      <div class="actions">
+        <button class="primary" id="savePersonBtn">Enregistrer</button>
+        <button class="ghost" id="exportJsonBtn">Télécharger config.json</button>
+        <button class="ghost" id="resetDefaultBtn">Réinitialiser</button>
+        <button class="ghost" id="closeAdminBtn">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "elioz_declarations_2027_v1";
+    const ADMIN_PIN = "elioz2027";
+
+    const DEFAULT_DATA = {
+      people: [
+        { name: "Daphné", variants: ["daphné", "daphne"], code: "4578", flow: ["ami", "ex"] },{ name: "Hamdane", variants: ["hamdane"], code: "4209", flow: ["ami", "bestie", "amoureux"] },
+        { name: "Light", variants: ["light", "lili"], code: "2209", flow: ["ami", "bestie", "ex"] },
+        { name: "Shania", variants: ["shania", "shani"], code: "2910", flow: ["ami", "bestie", "amoureux"] },
+        { name: "Farelle", variants: ["farelle", "faro"], code: "6645", flow: ["ami", "bestie"] },
+        { name: "Kenza", variants: ["kenza", "kenzou"], code: "1058", flow: ["ami", "bestie"] }
+      ],
+      texts: {
+        ami: "En cette fin d'année 2026, je tiens à prendre un instant pour te dire quelque chose que je ne prends peut-être pas assez souvent le temps d'exprimer : je suis sincèrement reconnaissant de t'avoir eu dans ma vie durant cette année.\n\nParfois, certaines personnes entrent dans notre quotidien sans forcément se rendre compte de la belle empreinte qu'elles y laissent. Et tu fais partie de ces personnes dont la présence, les échanges, les moments partagés et même les simples conversations ont eu une valeur particulière à mes yeux.\n\nÀ l'aube de cette nouvelle année 2027, je te souhaite sincèrement le meilleur : une santé solide, une paix intérieure véritable, des réussites à la hauteur de tes ambitions et mille raisons de sourire.\n\nMerci simplement d'avoir fait partie de mon histoire en 2026. Prends soin de toi, et que 2027 soit une année magnifique pour toi. ❤️",
+        bestie: "Ma bestie, ❤️\n\nEn cette fin d'année 2026, je ne pouvais absolument pas laisser cette année s'achever sans prendre le temps de t'adresser quelques mots sincères, venant du plus profond de mon cœur.\n\nMerci pour ta présence, ta folie, nos discussions, nos délires et nos moments de complicité. Si je devais retenir une belle chose de cette année 2026, ce serait d'avoir eu la chance de t'avoir dans mon entourage.\n\nBonne année en avance, ma bestie préférée. Je t'apprécie plus que mes mots ne pourront jamais le démontrer. ❤️🥹",
+        amoureux: "À toi, la femme que mon cœur a choisie… ❤️🥹\n\nEn cette dernière journée de l'année 2026, je ne pouvais pas laisser cette année s'achever sans t'écrire quelques mots. Merci pour ton affection, ta présence, tes attentions et cette place que personne d'autre ne peut remplacer.\n\nJe ne veux pas que tu sois simplement un beau souvenir de 2026. Je souhaite que tu sois encore présente dans les plus belles pages de mon 2027. Bonne année 2027, mon amour. Que cette année soit la nôtre. ❤️💍",
+        ex: "En cette dernière journée de l'année 2026, je ressens le besoin de t'adresser quelques mots qui viennent sincèrement du cœur.\n\nNotre histoire appartient peut-être au passé, mais cela n'enlève rien à l'estime et à la considération que je te porte. Je ne regrette pas de t'avoir connue ni les moments que nous avons partagés.\n\nMerci d'avoir fait partie de mon année 2026. Prends bien soin de toi et ne perds jamais cette lumière qui fait de toi une personne particulière. ❤️"
+      }
+    };
+
+    const STICKERS = {
+      ami: ["🫵", "✨", "🫵", "✨"],
+      bestie: ["🌸", "🥂", "💖", "🌸"],
+      ex: ["🍂", "🤍", "🍂", "🤍"],
+      amoureux: ["♥", "❤️", "💍", "♥"]
+    };
+
+    let state = { data: structuredClone(DEFAULT_DATA), person: null, stepIndex: 0, clicks: 0 };
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+    }
+
+    async function initData() {
+      try {
+        const res = await fetch("./config.json", { cache: "no-store" });
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.people) && json.texts) {
+            state.data = json;
+            return;
+          }
+        }
+      } catch {}
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state.data = JSON.parse(saved);
+      } catch {}
+    }
+
+    function normalize(str) {
+      return (str || "").trim().toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+    }
+
+    function renderStickers(mode) {
+      const layer = document.getElementById("stickersLayer");
+      layer.innerHTML = "";
+      const list = STICKERS[mode] || STICKERS.ami;
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        const glyph = list[i % list.length];
+        el.className = "sticker" + (mode === "amoureux" && glyph === "♥" ? " noir" : "");
+        el.textContent = glyph;
+        el.style.left = ((i * 19) % 94) + "%";
+        el.style.top = ((i * 27) % 90) + "%";
+        el.style.animationDelay = (i * 0.45) + "s";
+        layer.appendChild(el);
+      }
+    }
+
+    function playTransition(cb) {
+      const curtain = document.getElementById("diagCurtain");
+      curtain.classList.add("active");
+      requestAnimationFrame(() => requestAnimationFrame(() => curtain.classList.add("open")));
+      setTimeout(() => {
+        cb();
+        curtain.classList.remove("open");
+        setTimeout(() => curtain.classList.remove("active"), 900);
+      }, 650);
+    }
+
+    function animateGlyphs(text) {
+      const container = document.getElementById("letterContent");
+      container.innerHTML = "";
+      const chars = Array.from(text);
+      chars.forEach((ch, idx) => {
+        const span = document.createElement("span");
+        span.className = "glyph";
+        span.textContent = ch;
+        container.appendChild(span);
+        setTimeout(() => span.classList.add("show"), Math.min(idx * 14, 1800));
+      });
+    }
+
+    function showDeclaration() {
+      const mode = state.person.flow[state.stepIndex];
+      document.body.dataset.mode = mode;
+      renderStickers(mode);
+      document.getElementById("stepName").style.display = "none";
+      document.getElementById("stepCode").style.display = "none";
+      document.getElementById("stepLetter").style.display = "block";
+      document.getElementById("modeBadge").textContent = "Mode " + mode.charAt(0).toUpperCase() + mode.slice(1);
+
+      const bodyText = `${state.person.name},\n\n${state.data.texts[mode] || ""}`;
+      animateGlyphs(bodyText);
+
+      const actions = document.getElementById("letterActions");
+      actions.innerHTML = "";
+
+      const showAll = document.createElement("button");
+      showAll.className = "ghost";
+      showAll.textContent = "Tout afficher";
+      showAll.onclick = () => document.querySelectorAll(".glyph").forEach(g => g.classList.add("show"));
+      actions.appendChild(showAll);
+
+      if (state.stepIndex < state.person.flow.length - 1) {
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "primary";
+        nextBtn.textContent = "Encore";
+        nextBtn.onclick = () => { state.stepIndex++; showDeclaration(); };
+        actions.appendChild(nextBtn);
+      } else {
+        const restartBtn = document.createElement("button");
+        restartBtn.className = "primary";
+        restartBtn.textContent = "Recommencer";
+        restartBtn.onclick = () => { state.stepIndex = 0; showDeclaration(); };
+        actions.appendChild(restartBtn);
+
+        const closeBtn = document.createElement("button");
+        closeBtn.className = "ghost";
+        closeBtn.textContent = "Fermer l'enveloppe";
+        closeBtn.onclick = () => {
+          document.getElementById("mainApp").classList.remove("visible");
+          document.getElementById("welcomeScreen").style.display = "flex";
+          document.body.dataset.mode = "ami";
+          renderStickers("ami");
+        };
+        actions.appendChild(closeBtn);
+      }
+    }
+
+    document.getElementById("openWelcomeBtn").onclick = () => {
+      playTransition(() => {
+        document.getElementById("welcomeScreen").style.display = "none";
+        document.getElementById("mainApp").classList.add("visible");
+      });
+    };
+
+    document.getElementById("goNameBtn").onclick = () => {
+      const val = normalize(document.getElementById("nameInput").value);
+      const found = state.data.people.find(p =>
+        normalize(p.name) === val || (p.variants || []).some(v => normalize(v) === val)
+      );
+      const err = document.getElementById("nameError");
+      if (!found) {
+        err.textContent = "wesh t'es qui toi ? 🙄";
+        document.getElementById("stepName").classList.remove("shake");
+        void document.getElementById("stepName").offsetWidth;
+        document.getElementById("stepName").classList.add("shake");
+        return;
+      }
+      err.textContent = "";
+      state.person = found;
+      document.getElementById("stepName").style.display = "none";
+      document.getElementById("stepCode").style.display = "block";
+    };
+
+    document.getElementById("backNameBtn").onclick = () => {
+      document.getElementById("stepCode").style.display = "none";
+      document.getElementById("stepName").style.display = "block";
+    };
+
+    document.getElementById("goCodeBtn").onclick = () => {
+      const code = document.getElementById("codeInput").value.trim();
+      const err = document.getElementById("codeError");
+      if (code !== String(state.person.code)) {
+        err.textContent = "wesh t'es qui toi ? 🙄";
+        document.getElementById("stepCode").classList.remove("shake");
+        void document.getElementById("stepCode").offsetWidth;
+        document.getElementById("stepCode").classList.add("shake");
+        return;
+      }
+      err.textContent = "";
+      state.stepIndex = 0;
+      showDeclaration();
+    };
+
+    document.getElementById("engravingSecret").onclick = () => {
+      state.clicks++;
+      if (state.clicks < 5) return;
+      state.clicks = 0;
+      const pin = prompt("Code maître admin :");
+      if (pin !== ADMIN_PIN) return alert("wesh t'es qui toi ? 🙄");
+      openAdmin();
+    };
+
+    function openAdmin() {
+      const sel = document.getElementById("adminPersonSelect");
+      sel.innerHTML = "";
+      state.data.people.forEach((p, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = p.name;
+        sel.appendChild(opt);
+      });
+      fillAdminForm(0);
+      sel.onchange = () => fillAdminForm(Number(sel.value));
+      document.getElementById("adminTextAmi").value = state.data.texts.ami || "";
+      document.getElementById("adminTextBestie").value = state.data.texts.bestie || "";
+      document.getElementById("adminTextAmoureux").value = state.data.texts.amoureux || "";
+      document.getElementById("adminTextEx").value = state.data.texts.ex || "";
+      document.getElementById("adminModal").classList.add("open");
+    }
+
+    function fillAdminForm(idx) {const p = state.data.people[idx];
+      document.getElementById("adminVariants").value = (p.variants || []).join(", ");
+      document.getElementById("adminCode").value = p.code;
+      document.getElementById("adminFlow").value = (p.flow || []).join(",");
+    }
+
+    document.getElementById("savePersonBtn").onclick = () => {
+      const idx = Number(document.getElementById("adminPersonSelect").value);
+      const p = state.data.people[idx];
+      p.variants = document.getElementById("adminVariants").value.split(",").map(s => s.trim()).filter(Boolean);
+      p.code = document.getElementById("adminCode").value.trim();
+      p.flow = document.getElementById("adminFlow").value.split(",").map(s => s.trim()).filter(Boolean);
+      state.data.texts.ami = document.getElementById("adminTextAmi").value;
+      state.data.texts.bestie = document.getElementById("adminTextBestie").value;
+      state.data.texts.amoureux = document.getElementById("adminTextAmoureux").value;
+      state.data.texts.ex = document.getElementById("adminTextEx").value;
+      saveData();
+      alert("Enregistré !");
+    };
+
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("resetDefaultBtn").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state.data = structuredClone(DEFAULT_DATA);
+      openAdmin();
+    };
+
+    document.getElementById("closeAdminBtn").onclick = () => {
+      document.getElementById("adminModal").classList.remove("open");
+    };
+
+    initData().then(() => renderStickers("ami"));
+  </script>
+</body>
+</html>
