@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Déclarations 2026–2027 — Elioz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --ink: #1b1817;
+      --muted: #5c5450;
+      --card: rgba(255, 255, 255, 0.84);
+      --border: rgba(27, 24, 23, 0.14);
+      --accent: #1b1817;
+      --btn-text: #f6f3ee;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      transition: background 0.8s ease, color 0.6s ease;
+      overflow-x: hidden;
+    }
+
+    .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+
+    /* Ambiances */
+    body[data-mode="ami"] {
+      --bg: linear-gradient(160deg, #dceeff 0%, #eef7ff 55%, #cfe7ff 100%);
+      --ink: #0f2942; --muted: #355878; --card: rgba(255,255,255,0.8);
+      --border: rgba(15,41,66,0.16); --accent: #195387; --btn-text: #f4faff;
+    }
+    body[data-mode="bestie"] {
+      --bg: linear-gradient(160deg, #ffdbe6 0%, #ffeef2 48%, #ffd2c2 100%);
+      --ink: #3d1624; --muted: #75394d; --card: rgba(255,255,255,0.82);
+      --border: rgba(61,22,36,0.16); --accent: #9c385c; --btn-text: #fff7f9;
+    }
+    body[data-mode="ex"] {
+      --bg: linear-gradient(160deg, #e5e8c8 0%, #f3f5e4 55%, #d6dcad 100%);
+      --ink: #252b13; --muted: #525c32; --card: rgba(255,255,255,0.82);
+      --border: rgba(37,43,19,0.16); --accent: #4c5924; --btn-text: #f7f9ee;
+    }
+    body[data-mode="amoureux"] {
+      --bg: radial-gradient(circle at top, #4b0d1e 0%, #1c050c 58%, #070707 100%);
+      --ink: #f9ecee; --muted: #dfb7c0; --card: rgba(20, 6, 11, 0.84);
+      --border: rgba(249, 236, 238, 0.22); --accent: #b83254; --btn-text: #fff5f7;
+    }
+
+    /* Stickers flottants */
+    .stickers-layer {
+      position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1;
+    }
+    .sticker {
+      position: absolute; font-size: 1.5rem; opacity: 0.28;
+      animation: floatSticker 9s ease-in-out infinite;
+    }
+    .sticker.noir {
+      color: #050505;
+      text-shadow: 0 0 8px rgba(255,255,255,0.24);
+      font-size: 1rem;
+      opacity: 0.74;
+    }
+    @keyframes floatSticker {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    /* Transition 4 diagonales */
+    .diag-curtain {
+      position: fixed; inset: 0; z-index: 40; pointer-events: none; display: none;
+    }
+    .diag-curtain.active { display: block; }
+    .diag-pane {
+      position: absolute; width: 74vmax; height: 74vmax; background: #161312;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .p-tl { top: -12vmax; left: -12vmax; clip-path: polygon(0 0, 100% 0, 0 100%); }
+    .p-tr { top: -12vmax; right: -12vmax; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+    .p-bl { bottom: -12vmax; left: -12vmax; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+    .p-br { bottom: -12vmax; right: -12vmax; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+    .diag-curtain.open .p-tl { transform: translate(-110%, -110%); }
+    .diag-curtain.open .p-tr { transform: translate(110%, -110%); }
+    .diag-curtain.open .p-bl { transform: translate(-110%, 110%); }
+    .diag-curtain.open .p-br { transform: translate(110%, 110%); }
+
+    /* Écran d'accueil */
+    .welcome {
+      position: relative; z-index: 5; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem; text-align: center;
+      background:
+        repeating-linear-gradient(45deg, rgba(27,24,23,0.03) 0 1px, transparent 1px 28px),
+        #f6f3ee;
+    }
+    .engraving {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(3.5rem, 13vw, 8rem);
+      letter-spacing: 0.22em;
+      color: rgba(27,24,23,0.14);
+      user-select: none;
+      cursor: pointer;
+    }
+    .welcome-btn {
+      margin-top: 1.5rem; padding: 1rem 1.8rem; border-radius: 999px;
+      border: 1px solid rgba(27,24,23,0.22); background: #fff; color: #1b1817;
+      font-size: 1.05rem; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    /* Carte principale */
+    .app {
+      position: relative; z-index: 5; max-width: 760px;
+      margin: 0 auto; padding: 2.5rem 1.25rem 4rem; display: none;
+    }
+    .app.visible { display: block; }
+    .card {
+      background: var(--card); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.12);
+    }
+    .badge {
+      display: inline-block; padding: 0.35rem 0.85rem; border-radius: 999px;
+      font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
+      border: 1px solid var(--border); margin-bottom: 1rem;
+    }
+    input, textarea, select {
+      width: 100%; padding: 0.9rem 1rem; border-radius: 14px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.92);
+      color: #1b1817; font-size: 1rem; margin-top: 0.45rem; margin-bottom: 1rem;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    button.primary {
+      padding: 0.9rem 1.5rem; border-radius: 14px; border:
